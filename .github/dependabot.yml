@@ -1,0 +1,206 @@
+# Dependabot version updates (DEV-14928).
+# Policy: weekly (Monday 06:00 UTC); minor + patch bumps grouped into one PR per
+# ecosystem; majors left ungrouped so each opens its own PR; at most 5 open
+# version-update PRs per ecosystem. A new release waits 7 days before it is
+# proposed (hijacked releases are usually pulled within days), as in
+# respan-frontend. Security-update PRs are a separate repo setting
+# (Settings -> Code security -> Dependabot security updates) and ignore the
+# schedule, grouping and cooldown.
+version: 2
+updates:
+  # One entry per example project (copy-paste templates; each has its own
+  # manifest). The 5-PR limit throttles the weekly volume.
+  - package-ecosystem: "npm"
+    directories:
+      - "/fullstack/vercel-ai-fastapi"
+      - "/platform/demo-setup-typescript"
+      - "/typescript/gateway/claude-agent-sdk"
+      - "/typescript/pydantic-ai"
+      - "/typescript/tracing/anthropic"
+      - "/typescript/tracing/anthropic-openinference"
+      - "/typescript/tracing/arize"
+      - "/typescript/tracing/auto-instrument-direct-llm"
+      - "/typescript/tracing/aws-bedrock"
+      - "/typescript/tracing/azure-openai"
+      - "/typescript/tracing/beeai"
+      - "/typescript/tracing/braintrust"
+      - "/typescript/tracing/claude-agent-sdk"
+      - "/typescript/tracing/codex-sdk"
+      - "/typescript/tracing/cohere"
+      - "/typescript/tracing/cursor-sdk"
+      - "/typescript/tracing/eve"
+      - "/typescript/tracing/flue"
+      - "/typescript/tracing/google-adk"
+      - "/typescript/tracing/langchain"
+      - "/typescript/tracing/legacy/openai-agents-exporter/agent-patterns"
+      - "/typescript/tracing/legacy/openai-agents-exporter/ai-sdk"
+      - "/typescript/tracing/legacy/openai-agents-exporter/basic"
+      - "/typescript/tracing/legacy/openai-agents-exporter/customer-service"
+      - "/typescript/tracing/legacy/openai-agents-exporter/docs"
+      - "/typescript/tracing/legacy/openai-agents-exporter/financial-research-agent"
+      - "/typescript/tracing/legacy/openai-agents-exporter/handoffs"
+      - "/typescript/tracing/legacy/openai-agents-exporter/mcp"
+      - "/typescript/tracing/legacy/openai-agents-exporter/model-providers"
+      - "/typescript/tracing/legacy/openai-agents-exporter/nextjs"
+      - "/typescript/tracing/legacy/openai-agents-exporter/realtime-demo"
+      - "/typescript/tracing/legacy/openai-agents-exporter/realtime-next"
+      - "/typescript/tracing/legacy/openai-agents-exporter/realtime-twilio"
+      - "/typescript/tracing/legacy/openai-agents-exporter/research-bot"
+      - "/typescript/tracing/legacy/openai-agents-exporter/tools"
+      - "/typescript/tracing/livekit"
+      - "/typescript/tracing/livekit-voice-demo"
+      - "/typescript/tracing/llama-index"
+      - "/typescript/tracing/mastra"
+      - "/typescript/tracing/mcp"
+      - "/typescript/tracing/openai-agents-sdk"
+      - "/typescript/tracing/openai-sdk"
+      - "/typescript/tracing/openrouter"
+      - "/typescript/tracing/playwright"
+      - "/typescript/tracing/puppeteer"
+      - "/typescript/tracing/respan-tracing-sdk"
+      - "/typescript/tracing/respan-tracing-sdk/nextjs-openai"
+      - "/typescript/tracing/stagehand"
+      - "/typescript/tracing/strands-agents"
+      - "/typescript/tracing/superagent"
+      - "/typescript/tracing/together-ai"
+      - "/typescript/tracing/vercel-ai-gateway"
+      - "/typescript/tracing/vercel-ai-sdk"
+      - "/typescript/tracing/vercel-tracing"
+      - "/typescript/tracing/vertexai"
+      - "/typescript/tracing/writer"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      npm-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # requirements.txt / poetry / pyproject examples.
+  - package-ecosystem: "pip"
+    directories:
+      - "/fullstack/textbook-tutor"
+      - "/fullstack/vercel-ai-fastapi"
+      - "/platform"
+      - "/platform/demo-setup-python"
+      - "/platform/github-actions-eval"
+      - "/python/dev-tools/claude-code"
+      - "/python/dev-tools/cursor"
+      - "/python/gateway/model-testing"
+      - "/python/tracing/agentops"
+      - "/python/tracing/agentscope"
+      - "/python/tracing/agentspec"
+      - "/python/tracing/agno"
+      - "/python/tracing/aleph-alpha"
+      - "/python/tracing/anthropic"
+      - "/python/tracing/auto-instrument-direct-llm"
+      - "/python/tracing/autogen"
+      - "/python/tracing/braintrust"
+      - "/python/tracing/browser-use"
+      - "/python/tracing/burr"
+      - "/python/tracing/chroma"
+      - "/python/tracing/claude-agent-sdk"
+      - "/python/tracing/crewai"
+      - "/python/tracing/cursor-sdk"
+      - "/python/tracing/dify"
+      - "/python/tracing/dspy"
+      - "/python/tracing/elasticsearch"
+      - "/python/tracing/google-adk"
+      - "/python/tracing/google-genai"
+      - "/python/tracing/groq"
+      - "/python/tracing/guardrails"
+      - "/python/tracing/haystack"
+      - "/python/tracing/huggingface"
+      - "/python/tracing/instructor"
+      - "/python/tracing/lancedb"
+      - "/python/tracing/langchain"
+      - "/python/tracing/langfuse"
+      - "/python/tracing/litellm"
+      - "/python/tracing/livekit"
+      - "/python/tracing/livekit-voice-demo"
+      - "/python/tracing/llama-index"
+      - "/python/tracing/marqo"
+      - "/python/tracing/mcp"
+      - "/python/tracing/microsoft-agent-framework"
+      - "/python/tracing/milvus"
+      - "/python/tracing/mirascope"
+      - "/python/tracing/mistralai"
+      - "/python/tracing/ollama"
+      - "/python/tracing/openai-agents-sdk"
+      - "/python/tracing/openai-sdk"
+      - "/python/tracing/openinference"
+      - "/python/tracing/openlit"
+      - "/python/tracing/openrouter"
+      - "/python/tracing/pgvector"
+      - "/python/tracing/pinecone"
+      - "/python/tracing/pipecat"
+      - "/python/tracing/playwright"
+      - "/python/tracing/portkey"
+      - "/python/tracing/pydantic-ai"
+      - "/python/tracing/pytest"
+      - "/python/tracing/qdrant"
+      - "/python/tracing/ragas"
+      - "/python/tracing/replicate"
+      - "/python/tracing/respan-tracing-sdk"
+      - "/python/tracing/respan-tracing-sdk/integrations/openai-agents-sdk"
+      - "/python/tracing/respan-tracing-sdk/logs-to-trace"
+      - "/python/tracing/respan-tracing-sdk/logs-to-trace-otlp"
+      - "/python/tracing/restate"
+      - "/python/tracing/sagemaker"
+      - "/python/tracing/semantic-kernel"
+      - "/python/tracing/skyvern"
+      - "/python/tracing/smolagents"
+      - "/python/tracing/stagehand"
+      - "/python/tracing/strands-agents"
+      - "/python/tracing/superagent"
+      - "/python/tracing/temporal"
+      - "/python/tracing/together"
+      - "/python/tracing/vertex-ai"
+      - "/python/tracing/watson-orchestrate-adk"
+      - "/python/tracing/watsonx"
+      - "/python/tracing/weaviate"
+      - "/python/tracing/writer"
+      - "/typescript/tracing/playwright"
+      - "/typescript/tracing/puppeteer"
+      - "/typescript/tracing/stagehand"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      pip-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore(ci)"
+    groups:
+      actions-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
