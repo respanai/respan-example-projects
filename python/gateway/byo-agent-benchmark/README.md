@@ -13,6 +13,8 @@ benchmark run ──> Respan gateway ──> POST https://<your-host>/v1/chat/co
 | `agent_server.py` | FastAPI app exposing your agent as `POST /v1/chat/completions`. Replace `run_my_agent` with a call to your agent. |
 | `register.py` | Registers the server as a custom provider with one model, and prints the name to call. |
 | `run_benchmark.py` | Runs your agent and a comparison model on a benchmark, then prints the leaderboard. |
+| `pyproject.toml` | Lets Vercel deploy the server (see [Quick deploy](#quick-deploy)). |
+| `deploy_azure.sh` | Deploys the server to Azure App Service's free plan. |
 
 ## Setup
 
@@ -56,7 +58,26 @@ curl http://localhost:8000/v1/chat/completions \
 
 A wrong key gets `401`. The stand-in agent repeats the question; put your agent in `run_my_agent`.
 
-Respan only reaches public URLs, so deploy the server (Render, Fly.io, Cloud Run, a VM behind HTTPS, and so on) and set `AGENT_BASE_URL` to `https://<your-host>/v1`.
+Respan only reaches public URLs, so deploy the server and set `AGENT_BASE_URL` to `https://<your-host>/v1`.
+
+### Quick deploy
+
+**Vercel (one click).** The button copies this folder to your GitHub and deploys it; enter any secret string for `AGENT_ENDPOINT_KEY` when asked. `pyproject.toml` tells Vercel to serve the app in `agent_server.py`.
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Frespanai%2Frespan-example-projects%2Ftree%2Fmain%2Fpython%2Fgateway%2Fbyo-agent-benchmark&project-name=my-agent-server&env=AGENT_ENDPOINT_KEY&envDescription=Any%20secret%20string.%20Respan%20sends%20it%20as%20the%20Bearer%20token.)
+
+From a terminal instead: `npx vercel deploy --prod --env AGENT_ENDPOINT_KEY=<your-key>` in this folder. Your `AGENT_BASE_URL` is `https://<project>.vercel.app/v1`.
+
+**Azure App Service (free plan).** With the `az` CLI logged in and `AGENT_ENDPOINT_KEY` in `.env`:
+
+```bash
+./deploy_azure.sh my-agent-server     # app name must be globally unique
+# prints AGENT_BASE_URL=https://my-agent-server.azurewebsites.net/v1
+```
+
+The free plan sleeps when idle, so the first call after a pause takes a few seconds. Remove it with `az group delete -n my-agent-server-rg`.
+
+Any other host that runs Python over HTTPS works too (Render, Fly.io, Cloud Run, a VM): run `uvicorn agent_server:app --host 0.0.0.0 --port $PORT`.
 
 ## 2. Register it as a custom model
 
