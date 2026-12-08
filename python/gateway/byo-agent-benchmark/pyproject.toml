@@ -1,0 +1,10 @@
+# Used by Vercel (see README "Quick deploy"): it installs these dependencies and
+# serves the FastAPI app in agent_server.py. Keep in step with requirements.txt.
+[project]
+name = "byo-agent-server"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.110,<1", "python-dotenv>=1,<2"]
+
+[tool.vercel]
+entrypoint = "agent_server:app"
