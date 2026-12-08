@@ -22,6 +22,7 @@ python/
     stagehand/            # Stagehand v4 (Python) on local Chrome: 15 scenarios, live trace checks
   gateway/
     model-testing/        # Platform Live model availability + separate streaming performance benchmark
+    byo-agent-benchmark/  # Your own agent as an OpenAI-compatible custom model, ranked on a benchmark
     google-genai/         # Google Gemini SDK example
   dev-tools/
     claude-code/          # Claude Code tracing hook
