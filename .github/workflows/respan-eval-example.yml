@@ -41,7 +41,7 @@ jobs:
           echo "::add-mask::$key"
           echo "RESPAN_API_KEY=$key" >> "$GITHUB_ENV"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
