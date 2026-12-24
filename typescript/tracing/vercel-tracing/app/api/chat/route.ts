@@ -9,14 +9,6 @@ export async function POST(req: Request) {
   const { messages, id } = await req.json();
 
   console.log('chat id', id); // can be used for persisting the chat
-  const createHeader = () => {
-    return {
-      'X-Data-Respan-Params': Buffer.from(JSON.stringify({
-        prompt_unit_price: 100000
-      })).toString('base64')
-    }
-  }
-
   // Call the language model
   const result = streamText({
     model: openai('gpt-4o'),
@@ -30,8 +22,7 @@ export async function POST(req: Request) {
       metadata: {
         customer_identifier: "customer_from_metadata",
         prompt_unit_price: 100000
-      },
-      headers: createHeader()
+      }
     }
   });
 

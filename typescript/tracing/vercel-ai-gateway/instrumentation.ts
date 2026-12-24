@@ -8,7 +8,6 @@ export function register() {
     serviceName: 'vercel-ai-gateway',
     traceExporter: new RespanExporter({
       apiKey: process.env.RESPAN_API_KEY,
-      baseUrl: process.env.RESPAN_BASE_URL,
     }),
   });
 }

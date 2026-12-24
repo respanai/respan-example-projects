@@ -10,6 +10,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@respan/tracing": "^1.7.3",
     "@traceloop/instrumentation-openai": "^0.14.4",
     "dotenv": "^17.2.0",
     "next": "^15.5.31",

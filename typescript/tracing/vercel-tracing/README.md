@@ -104,7 +104,6 @@ export function register() {
     serviceName: "next-app",
     traceExporter: new RespanExporter({ // <---- Use Respan exporter as the custom exporter
       apiKey: process.env.RESPAN_API_KEY,
-      baseUrl: process.env.RESPAN_BASE_URL,
       debug: true
     }),
   });
@@ -121,7 +120,6 @@ OPENAI_API_KEY=your_openai_api_key_here
 
 # Respan Configuration
 RESPAN_API_KEY=your_respan_api_key_here
-RESPAN_BASE_URL=https://api.respan.ai  # Optional: defaults to Respan API
 ```
 
 ### Step 4: Enable Telemetry in API Routes
