@@ -1,0 +1,48 @@
+# Builds the Next.js tracing examples on every pull request that changes them, so an
+# SDK or framework API change that breaks them fails the PR instead of the next person
+# who copies the example. Installs from each example's own lockfile; no secrets needed.
+name: nextjs-examples-build
+
+on:
+  pull_request:
+    paths:
+      - "typescript/tracing/vercel-tracing/**"
+      - "typescript/tracing/vercel-ai-gateway/**"
+      - "typescript/tracing/respan-tracing-sdk/nextjs-openai/**"
+      - ".github/workflows/nextjs-examples-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - path: typescript/tracing/vercel-tracing
+            install: yarn install --immutable
+          - path: typescript/tracing/vercel-ai-gateway
+            install: yarn install --immutable
+          - path: typescript/tracing/respan-tracing-sdk/nextjs-openai
+            install: yarn install --frozen-lockfile
+    defaults:
+      run:
+        working-directory: ${{ matrix.path }}
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - run: corepack enable
+
+      - run: ${{ matrix.install }}
+
+      - run: yarn build
